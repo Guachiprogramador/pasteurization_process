@@ -1,1 +1,0 @@
-Coloca aquí antes.jpg, durante.jpg y despues.jpg. Si usas otro nombre o formato, actualiza observaciones.json.
