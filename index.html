@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasteurización de la leche | Ciencia en Casa</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vendor/vue.global.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header id="inicio">
+        <div class="container">
+            <p class="school">Liceo Ibero Mexicano · STEAM I · Primer grado</p>
+            <h1>Pasteurización de la leche</h1>
+            <p>Proyecto de conservación de alimentos — Ciencia en Casa</p>
+        </div>
+    </header>
+    <nav aria-label="Navegación principal">
+        <div class="container">
+            <a href="#introduccion">Introducción</a>
+            <a href="#procedimiento">Procedimiento</a>
+            <a href="#resultados">Resultados</a>
+            <a href="#matematicas">Matemáticas</a>
+            <a href="#cuestionario">Cuestionario</a>
+            <a href="#conclusion">Conclusión</a>
+        </div>
+    </nav>
+    <main class="container">
+        <section id="introduccion">
+            <h2>¿Qué es la pasteurización?</h2>
+            <p>Es un método de conservación que consiste en calentar un alimento durante un tiempo determinado y después enfriarlo rápidamente. Ayuda a reducir los microorganismos que pueden causar enfermedades o descomposición.</p>
+            <p>Elegimos la leche porque es un alimento que consumimos frecuentemente y que se puede descomponer si no se conserva adecuadamente.</p>
+            <p><strong>Objetivo:</strong> aplicar el método de pasteurización lenta (VAT) y observar los cambios físicos de la leche antes y después del procedimiento.</p>
+            <div class="datos">
+                <div><strong>2 L</strong><span>Leche utilizada</span></div>
+                <div><strong>63 °C</strong><span>Temperatura de tratamiento</span></div>
+                <div><strong>30 min</strong><span>Tiempo a 63 °C</span></div>
+            </div>
+        </section>
+        <section id="procedimiento">
+            <h2>Materiales y procedimiento</h2>
+            <div class="columnas">
+                <div>
+                    <h3>Materiales</h3>
+                    <ul>
+                        <li>2 litros de leche cruda</li>
+                        <li>Olla de metal</li>
+                        <li>Termómetro en grados Celsius</li>
+                        <li>Cucharón</li>
+                        <li>Recipiente de vidrio</li>
+                        <li>Equipo de enfriamiento</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Pasos del experimento</h3>
+                    <ol>
+                        <li>Filtrar la leche y colocarla en la olla limpia.</li>
+                        <li>Calentar poco a poco y controlar la temperatura.</li>
+                        <li>Alcanzar los 63 °C (14 minutos de calentamiento).</li>
+                        <li>Mantener la temperatura durante 30 minutos, moviendo la leche.</li>
+                        <li>Enfriar rápidamente; la temperatura indicada fue 4 °C.</li>
+                        <li>Colocar en un recipiente limpio y refrigerar.</li>
+                    </ol>
+                </div>
+            </div>
+            <p class="nota"><strong>Tiempo registrado:</strong> 14 + 30 = 44 minutos, sin contar el enfriamiento. No se dispone de mediciones de masa inicial y final, volumen final ni tiempo de enfriamiento.</p>
+        </section>
+        <section id="resultados">
+            <h2>Evidencias y resultados</h2>
+            <p>Selecciona una etapa para consultar las fotografías y observaciones del experimento.</p>
+            <!-- Esta sección utiliza Vue y obtiene los datos desde observaciones.json. -->
+            <div id="experimentApp">
+                <p v-if="loading" role="status">Cargando observaciones...</p>
+                <div v-else-if="error" role="alert" class="nota error">
+                    <p>{{ error }}</p>
+                    <button type="button" v-on:click="loadData">Reintentar</button>
+                </div>
+                <div v-else>
+                    <div class="etapas" role="group" aria-label="Etapas">
+                        <button v-for="stage in stages" v-bind:key="stage.id" type="button"
+                            v-bind:class="{ activo: selectedId === stage.id }"
+                            v-bind:aria-pressed="selectedId === stage.id"
+                            v-on:click="selectedId = stage.id">{{ stage.label }}</button>
+                    </div>
+                    <stage-card v-if="selectedStage" v-bind:key="selectedStage.id" v-bind:stage="selectedStage"></stage-card>
+                    <h3>Tabla comparativa</h3>
+                    <div class="tabla">
+                        <table>
+                            <thead><tr><th scope="col">Característica</th><th scope="col">Antes</th><th scope="col">Después</th></tr></thead>
+                            <tbody><tr v-for="row in comparison" v-bind:key="row.characteristic"><th scope="row">{{ row.characteristic }}</th><td>{{ row.before }}</td><td>{{ row.after }}</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <noscript>Activa JavaScript para consultar las etapas del experimento.</noscript>
+            <p class="nota">La capa de nata que apareció puede relacionarse con cambios físicos durante el calentamiento. El color, la textura y el olor no permiten comprobar por sí solos que la leche sea segura para consumir.</p>
+        </section>
+        <section id="matematicas">
+            <h2>Relación con matemáticas</h2>
+            <p>Convertimos las mediciones del experimento al sistema inglés y usamos operaciones combinadas.</p>
+            <div class="tabla">
+                <table>
+                    <thead><tr><th>Medición</th><th>Operación</th><th>Resultado</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Temperatura de tratamiento</th><td>(63 × 9/5) + 32 = 113.4 + 32</td><td>145.4 °F</td></tr>
+                        <tr><th scope="row">Temperatura de enfriamiento</th><td>(4 × 9/5) + 32 = 7.2 + 32</td><td>39.2 °F</td></tr>
+                        <tr><th scope="row">Volumen</th><td>2 ÷ 3.785411784</td><td>0.5283 gal (EE. UU.)</td></tr>
+                        <tr><th scope="row">Tiempo registrado</th><td>(14 + 30) × 60 = 44 × 60</td><td>2,640 segundos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Factores: 1 galón estadounidense = 3.785411784 L; 1 minuto = 60 segundos; °F = (°C × 9/5) + 32.</p>
+        </section>
+        <section id="ciencia">
+            <h2>Explicación científica</h2>
+            <p>El calor reduce muchos microorganismos y puede inactivar algunas enzimas. El enfriamiento y la refrigeración ayudan a disminuir el crecimiento de los microorganismos que permanezcan. La pasteurización no es lo mismo que esterilizar.</p>
+            <p>En nuestro experimento utilizamos la pasteurización lenta, que consiste en mantener la leche a 63 °C durante 30 minutos. También existe la pasteurización rápida (72 °C durante 15 segundos).</p>
+        </section>
+        <section id="cuestionario">
+            <h2>Cuestionario</h2>
+            <p id="questionCount"></p>
+            <h3 id="questionText"></h3>
+            <div id="answerList"></div>
+            <p id="feedback" aria-live="polite"></p>
+            <div class="quiz-bottom">
+                <button id="nextQuestion" type="button" disabled>Siguiente</button>
+                <span id="scoreText">Aciertos: 0</span>
+            </div>
+        </section>
+        <section id="conclusion">
+            <h2>Conclusión</h2>
+            <p>Aprendimos cómo se relacionan el tiempo y la temperatura con la conservación de alimentos. Después del tratamiento observamos una capa de nata, una consistencia más líquida y un olor similar al inicial.</p>
+            <p>Se lograron registrar cambios físicos, pero sin un análisis microbiológico y un seguimiento de conservación no podemos comprobar cuánto tiempo más dura la leche ni confirmar que la muestra sea segura para beber.</p>
+            <h3>Propuestas de mejora</h3>
+            <p>Registrar la temperatura durante todo el proceso, medir la masa y el volumen antes y después, mantener limpios los materiales y conservar la leche en refrigeración. No consumir las muestras del experimento escolar.</p>
+        </section>
+    </main>
+    <footer>Proyecto escolar de STEAM I · Conservación de alimentos · 2026</footer>
+</body>
+</html>
