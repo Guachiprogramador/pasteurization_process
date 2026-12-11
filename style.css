@@ -1,0 +1,63 @@
+/* Diseño sencillo y adaptable para el proyecto escolar. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f2f5f4; color: #24312d; line-height: 1.6; }
+.container { width: 92%; max-width: 960px; margin: 0 auto; }
+header { background: #27634f; color: white; padding: 30px 0; }
+header h1 { font-size: 36px; margin: 5px 0; line-height: 1.2; }
+header p { margin: 5px 0; }
+.school { font-size: 14px; }
+nav { background: #fff; border-bottom: 1px solid #d2ddd6; }
+nav .container { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 12px 0; }
+nav a { color: #27634f; font-weight: bold; text-decoration: none; font-size: 14px; }
+nav a:hover { text-decoration: underline; }
+main { padding: 22px 0; }
+section { background: white; border: 1px solid #dce4de; border-radius: 6px; margin-bottom: 20px; padding: 24px; }
+h2 { color: #27634f; font-size: 24px; margin: 0 0 14px; border-bottom: 2px solid #dce9e0; padding-bottom: 8px; }
+h3 { font-size: 18px; margin: 16px 0 8px; }
+p { margin: 10px 0; }
+li { margin-bottom: 5px; }
+ul, ol { padding-left: 23px; }
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.datos div { background: #e9f2ec; text-align: center; padding: 15px 8px; border-radius: 5px; }
+.datos strong { display: block; font-size: 25px; color: #27634f; }
+.datos span { font-size: 14px; }
+.columnas { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; }
+.nota { padding: 12px 15px; background: #f1f6f2; border-left: 4px solid #639579; margin-top: 18px; }
+.error { border-color: #a44638; background: #fff3ee; }
+button { font: inherit; cursor: pointer; background: #27634f; color: white; border: 1px solid #27634f; padding: 9px 15px; border-radius: 4px; }
+button:hover:not(:disabled) { background: #194b39; color: white; }
+button:focus-visible, a:focus-visible { outline: 3px solid #d38d35; outline-offset: 2px; }
+button:disabled { cursor: default; opacity: .7; }
+.etapas { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.etapas button { color: #27634f; background: white; }
+.etapas button.activo { background: #27634f; color: white; }
+.stage-card { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 16px; border: 1px solid #dce4de; border-radius: 4px; }
+.stage-gallery { display: grid; gap: 12px; }
+.stage-photo { margin: 0; }
+.stage-photo img { width: 100%; max-height: 360px; object-fit: contain; display: block; background: #f1f5f2; }
+.stage-photo a { display: block; color: #27634f; font-size: 13px; }
+.photo-placeholder { min-height: 175px; display: grid; place-content: center; text-align: center; background: #f0f3f1; border: 1px dashed #a6b6ad; color: #52635b; padding: 12px; }
+figcaption { font-size: 13px; color: #53645b; margin-top: 6px; }
+.stage-copy h3 { margin-top: 0; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+th, td { border: 1px solid #d6e1d8; padding: 10px; text-align: left; vertical-align: top; }
+thead th { background: #e5efe8; color: #214e3e; }
+#answerList { display: grid; gap: 8px; margin: 16px 0; }
+#answerList button { background: #f7faf7; color: #24312d; border-color: #cbdacf; text-align: left; }
+#answerList button:hover:not(:disabled) { background: #e5efe8; }
+#answerList button.correct { background: #d9eddd; border-color: #397c48; opacity: 1; }
+#answerList button.incorrect { background: #fbe5df; border-color: #ad5745; opacity: 1; }
+.quiz-bottom { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+footer { background: #27634f; color: white; text-align: center; padding: 18px; font-size: 14px; }
+@media (max-width: 650px) {
+    header h1 { font-size: 28px; }
+    section { padding: 17px; }
+    .columnas, .stage-card { grid-template-columns: 1fr; gap: 10px; }
+    .datos { gap: 6px; }
+    .datos strong { font-size: 20px; }
+    .datos span { font-size: 12px; }
+    th, td { padding: 7px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
