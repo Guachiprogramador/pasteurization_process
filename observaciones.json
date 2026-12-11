@@ -1,0 +1,77 @@
+{
+  "stages": [
+    {
+      "id": "antes",
+      "label": "Antes",
+      "title": "La leche al inicio",
+      "summary": "Se utilizaron 2 litros de leche cruda para aplicar la pasteurización lenta.",
+      "photo": "img/antes.jpg",
+      "alt": "Fotografía del alimento antes del tratamiento",
+      "caption": "Evidencia 01 · Antes del proceso",
+      "observations": [
+        "Color blanco y apariencia líquida.",
+        "Textura algo viscosa y pegajosa, según el reporte.",
+        "Olor fresco y natural; consistencia ligeramente espesa."
+      ],
+      "extraPhotos": []
+    },
+    {
+      "id": "durante",
+      "label": "Durante",
+      "title": "Calentamiento y control térmico",
+      "summary": "Se aplicó el método VAT con las condiciones de tiempo y temperatura indicadas por el equipo.",
+      "photo": "img/durante.jpg",
+      "alt": "Fotografía del calentamiento de la leche",
+      "caption": "Evidencia 02 · Durante el proceso",
+      "observations": [
+        "14 minutos de calentamiento hasta llegar a 63 °C.",
+        "30 minutos de tratamiento a 63 °C.",
+        "No contamos con observaciones visuales ni registros intermedios de temperatura."
+      ],
+      "extraPhotos": []
+    },
+    {
+      "id": "despues",
+      "label": "Después",
+      "title": "Resultado del tratamiento",
+      "summary": "La leche se enfrió; la temperatura indicada fue aproximadamente 4 °C.",
+      "photo": "img/despues.jpg",
+      "alt": "Fotografía de la leche después de la pasteurización",
+      "caption": "Evidencia 03 · Después del proceso",
+      "observations": [
+        "Color más blanco con una capa superficial beige-amarillenta.",
+        "Textura y consistencia descritas como más líquidas y suaves.",
+        "Olor fresco y natural, según el reporte.",
+        "No contamos con resultados de análisis microbiológicos."
+      ],
+      "extraPhotos": []
+    }
+  ],
+  "comparison": [
+    {
+      "characteristic": "Color",
+      "before": "Blanco",
+      "after": "Más blanco, con una capa superficial beige-amarillenta"
+    },
+    {
+      "characteristic": "Textura",
+      "before": "Algo viscosa y pegajosa",
+      "after": "Más líquida y suave"
+    },
+    {
+      "characteristic": "Olor",
+      "before": "Fresco y natural",
+      "after": "Fresco y natural"
+    },
+    {
+      "characteristic": "Apariencia",
+      "before": "Líquido blanco",
+      "after": "Capa delgada de nata amarillo-beige"
+    },
+    {
+      "characteristic": "Consistencia",
+      "before": "Espesa y ligeramente viscosa",
+      "after": "Más líquida y ligera"
+    }
+  ]
+}
